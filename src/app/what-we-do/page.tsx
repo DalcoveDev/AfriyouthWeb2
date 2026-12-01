@@ -239,14 +239,14 @@ export default function WhatWeDoPage() {
         <div className={styles.ctaScrim} aria-hidden="true" />
         <div className={`container ${styles.ctaContent}`}>
           <h2 className={styles.ctaTitle}>
-            You can contribute to a place for young innovators
+            Five capabilities, one Evidence-to-Impact continuum
           </h2>
           <div className={styles.ctaActions}>
             <ArrowLink href="/partnerships" inverse className={styles.ctaPrimary}>
               Partner with us
             </ArrowLink>
-            <ArrowLink href="/donate" inverse className={styles.ctaGhost}>
-              Donate
+            <ArrowLink href="/approach" inverse className={styles.ctaGhost}>
+              See the ten stages
             </ArrowLink>
           </div>
         </div>

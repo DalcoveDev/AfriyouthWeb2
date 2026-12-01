@@ -16,21 +16,40 @@ const PROJECT_CARDS = ACCELERATOR_STAGES.slice(0, 3).map((stage, index) => ({
   image: PROJECT_IMAGES[index],
 }));
 
-const DONATION_SLICES = [
-  { label: 'Evidence & insight', value: 40, color: '#1d4ed8' },
-  { label: 'Design & policy', value: 25, color: '#9aa0ff' },
-  { label: 'Capital & scale', value: 15, color: '#6d6880' },
-  { label: 'Field pilots', value: 10, color: '#fbbf24' },
-  { label: 'Learning & MEL', value: 10, color: '#f472b6' },
+const PORTFOLIO_DIVISIONS = [
+  {
+    name: 'Research & Evidence',
+    products: 'Evidence Reports, Surveys, Impact Studies',
+    color: '#1d4ed8',
+  },
+  {
+    name: 'Policy & Governance',
+    products: 'Policy Lab, Policy Papers, Policy Innovation Challenges',
+    color: '#9aa0ff',
+  },
+  {
+    name: 'Innovation & Entrepreneurship',
+    products: 'Innovation Accelerator, HCD Lab',
+    color: '#6d6880',
+  },
+  {
+    name: 'Foresight & Futures',
+    products: 'Africa 2030/2050 Scenarios, Futures Studies',
+    color: '#fbbf24',
+  },
+  {
+    name: 'Leadership & Capacity Building',
+    products: 'Employability Skills Lab, Professional Skills Academy',
+    color: '#f472b6',
+  },
 ];
 
-const DONUT_GRADIENT = (() => {
-  let cursor = 0;
-  const stops = DONATION_SLICES.map((slice) => {
-    const from = cursor;
-    cursor += slice.value;
-    return `${slice.color} ${from}% ${cursor}%`;
-  });
+const PORTFOLIO_RING = (() => {
+  const step = 100 / PORTFOLIO_DIVISIONS.length;
+  const stops = PORTFOLIO_DIVISIONS.map(
+    (division, index) =>
+      `${division.color} ${index * step}% ${(index + 1) * step}%`,
+  );
   return `conic-gradient(${stops.join(', ')})`;
 })();
 
@@ -209,39 +228,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. DONATIONS */}
+      {/* 5. PRODUCT PORTFOLIO */}
       <section className={styles.dark}>
-        <div className={`container ${styles.donationsGrid}`}>
-          <div className={styles.donationsCopy}>
-            <span className={styles.eyebrow}>Your donations</span>
-            <h2 className={styles.h2}>How we spend your donations and where it goes</h2>
+        <div className={`container ${styles.portfolioGrid}`}>
+          <div className={styles.portfolioCopy}>
+            <span className={styles.eyebrow}>Product portfolio</span>
+            <h2 className={styles.h2}>Everything into five strategic divisions</h2>
             <p className={styles.prose}>
-              Your contribution powers our 10-stage Evidence-to-Impact continuum, from
-              community research through continental-scale transformation.
+              Instead of disconnected research, incubation and training programmes, our work
+              sits in five divisions that feed one continuum, from community evidence to
+              continent-wide scale. Resource mobilization and partnerships runs across all
+              five as a commercial service.
             </p>
-            <ul className={styles.donationLegend}>
-              {DONATION_SLICES.map((slice) => (
-                <li key={slice.label} className={styles.legendItem}>
+            <ul className={styles.portfolioLegend}>
+              {PORTFOLIO_DIVISIONS.map((division) => (
+                <li key={division.name} className={styles.legendItem}>
                   <span
                     className={styles.legendBox}
-                    style={{ background: slice.color }}
+                    style={{ background: division.color }}
                     aria-hidden="true"
                   />
-                  {slice.label}
-                  <strong className={styles.legendValue}>{slice.value}%</strong>
+                  <span className={styles.legendText}>
+                    <span className={styles.legendName}>{division.name}</span>
+                    <span className={styles.legendProducts}>{division.products}</span>
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className={styles.donationsChart}>
+          <div className={styles.portfolioChart}>
             <div
-              className={styles.donut}
-              style={{ background: DONUT_GRADIENT }}
+              className={styles.portfolioRing}
+              style={{ background: PORTFOLIO_RING }}
               aria-hidden="true"
             />
-            <p className={styles.donutCaption}>
-              <strong>100%</strong>
-              <span>directed to programmes</span>
+            <p className={styles.portfolioCaption}>
+              <strong>5</strong>
+              <span>divisions, one continuum</span>
             </p>
           </div>
         </div>
@@ -259,14 +282,14 @@ export default function HomePage() {
         <div className={styles.ctaScrim} aria-hidden="true" />
         <div className={`container ${styles.ctaContent}`}>
           <h2 className={styles.ctaTitle}>
-            You can contribute to provide a place for young innovators
+            By 2030, Africa will have the world&rsquo;s largest workforce
           </h2>
           <div className={styles.ctaActions}>
             <ArrowLink href="/partnerships" inverse className={styles.ctaPrimary}>
               Partner with us
             </ArrowLink>
-            <ArrowLink href="/donate" inverse className={styles.ctaGhost}>
-              Donate
+            <ArrowLink href="/programs" inverse className={styles.ctaGhost}>
+              Explore our programs
             </ArrowLink>
           </div>
         </div>

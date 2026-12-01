@@ -267,14 +267,14 @@ export default function AboutPage() {
         <div className={styles.ctaScrim} aria-hidden="true" />
         <div className={`container ${styles.ctaContent}`}>
           <h2 className={styles.ctaTitle}>
-            You can contribute to a place for young innovators
+            Research, policy, design and enterprise, connected
           </h2>
           <div className={styles.ctaActions}>
             <ArrowLink href="/partnerships" inverse className={styles.ctaPrimary}>
               Partner with us
             </ArrowLink>
-            <ArrowLink href="/donate" inverse className={styles.ctaGhost}>
-              Donate
+            <ArrowLink href="/programs" inverse className={styles.ctaGhost}>
+              See our programs
             </ArrowLink>
           </div>
         </div>

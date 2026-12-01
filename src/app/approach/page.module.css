@@ -183,14 +183,6 @@
   margin-top: 32px;
 }
 
-.bridgeLinks .arrow-link {
-  color: var(--color-white);
-}
-
-.bridgeLinks .arrow-link.inverse {
-  color: var(--color-accent);
-}
-
 /* Responsive */
 @media (max-width: 1024px) {
   .bridgeGrid {
