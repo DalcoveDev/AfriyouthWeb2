@@ -1,6 +1,7 @@
 /* ============================================================
-   HOMEPAGE — The Evidence Ledger
-   Type-led opening, one dark continuum band, hairline ledger.
+   HOMEPAGE — built to the chosen design reference.
+   Brand typefaces are unchanged: Poppins for headings/wordmark,
+   Gilroy for body copy.
    ============================================================ */
 
 /* 1. HERO --------------------------------------------------- */
@@ -10,628 +11,658 @@
 
 .heroFrame {
   position: relative;
-  width: 100%;
-  min-height: clamp(500px, 49vw, 650px);
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: clamp(520px, 52vw, 680px);
   overflow: hidden;
-  background: var(--brand-ink);
+  background: var(--surface-ink);
 }
 
 .heroImage {
   object-fit: cover;
-  object-position: center 32%;
+  object-position: center 30%;
 }
 
-/* Scrim is a legibility device for the overlaid type, not decoration. */
 .heroScrim {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(13, 6, 36, 0.56) 0%, rgba(13, 6, 36, 0) 30%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.42) 0%, rgba(10, 10, 10, 0) 34%),
     linear-gradient(
       0deg,
-      rgba(13, 6, 36, 0.86) 0%,
-      rgba(13, 6, 36, 0.32) 48%,
-      rgba(13, 6, 36, 0) 74%
+      rgba(10, 10, 10, 0.8) 0%,
+      rgba(10, 10, 10, 0.32) 46%,
+      rgba(10, 10, 10, 0.1) 100%
     );
 }
 
 .heroBody {
   position: relative;
   z-index: 1;
-  padding-block: 96px clamp(32px, 4.4vw, 58px);
+  width: 100%;
+  padding-block: clamp(120px, 16vw, 200px) clamp(40px, 5vw, 64px);
 }
 
 .heroContent {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 20px;
+  max-width: 760px;
 }
 
 .heroTitle {
-  max-width: 18ch;
+  max-width: 24ch;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  color: var(--color-white);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #ffffff;
 }
 
 .heroLead {
-  max-width: 48ch;
-  font-size: clamp(0.97rem, 1.15vw, 1.06rem);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.84);
-  margin-bottom: 4px;
+  max-width: 52ch;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.86);
 }
 
-@media (max-width: 760px) {
-  .heroFrame {
-    min-height: clamp(420px, 82vw, 500px);
-  }
-
-  .heroBody {
-    padding-block: 72px clamp(26px, 5vw, 36px);
-  }
-
-  .heroTitle {
-    max-width: 14ch;
-  }
-}
-
-/* 2. MISSION ------------------------------------------------ */
-.statement {
-  padding: var(--section-pad) 0;
-  border-top: 1px solid var(--border-hairline);
-}
-
-.statementGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: clamp(36px, 6vw, 96px);
-  align-items: start;
-}
-
-.statementTitle {
-  max-width: 24ch;
-  font-size: clamp(2.05rem, 3.9vw, 3.5rem);
-  line-height: 1.01;
-  letter-spacing: -0.024em;
-}
-
-.statementBody {
+.heroBtns {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  padding-top: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
 }
 
-.statementBody p {
-  max-width: 48ch;
-  font-size: 0.98rem;
-  line-height: 1.7;
+/* Buttons reuse ArrowLink; these override the link-only treatment.
+   Selectors are scoped so they outrank `.arrow-link-inverse`. */
+.heroBtns .heroPrimary,
+.ctaActions .ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 14px 26px;
+  background: var(--color-signal);
+  color: var(--ink-primary);
+  border-bottom: 1px solid transparent;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.heroBtns .heroPrimary:hover,
+.ctaActions .ctaPrimary:hover {
+  background: #f5b115;
+  color: var(--ink-primary);
+  border-bottom-color: transparent;
+}
+
+.heroBtns .heroGhost,
+.ctaActions .ctaGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 14px 26px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.heroBtns .heroGhost:hover,
+.ctaActions .ctaGhost:hover {
+  background: #ffffff;
+  color: var(--ink-primary);
+  border-color: #ffffff;
+}
+
+/* Two stat cards tucked under the hero image. */
+.heroStats {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: -44px;
+  padding-bottom: clamp(28px, 4vw, 44px);
+}
+
+.heroStat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 260px;
+  flex: 0 1 auto;
+  padding: 16px 22px;
+  background: var(--surface-page);
+  border: 1px solid var(--border-hairline);
+}
+
+.statValue {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.statLabel {
+  max-width: 30ch;
+  font-size: 0.82rem;
+  line-height: 1.4;
   color: var(--ink-secondary);
 }
 
-.statementBody .arrow-link {
-  margin-top: 10px;
+/* Shared section pieces ------------------------------------ */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
-/* 3. LABS --------------------------------------------------- */
-.labs {
-  padding-bottom: var(--section-pad);
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+
+.h2 {
+  max-width: 20ch;
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.1vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.prose {
+  max-width: 52ch;
+  margin-top: 16px;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.coverImage {
+  object-fit: cover;
+}
+
+/* 2. ABOUT -------------------------------------------------- */
+.about {
+  padding: var(--section-pad) 0;
   background: var(--surface-page);
 }
 
-.sectionHead {
+.aboutGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(24px, 5vw, 80px);
-  align-items: end;
-  padding-bottom: clamp(20px, 2.4vw, 30px);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.aboutCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.aboutCopy .arrow-link {
+  margin-top: 26px;
+}
+
+.aboutMedia {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+  background: var(--surface-subtle-strong);
+}
+
+.playButton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink-primary);
+}
+
+.playButton svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* 3. SERVICES ----------------------------------------------- */
+.tint {
+  padding: var(--section-pad) 0;
+  background: var(--surface-tint);
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(40px, 6vw, 92px);
+  align-items: center;
+}
+
+.servicesCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.serviceList {
+  width: 100%;
+  margin-top: 28px;
+  list-style: none;
+}
+
+.serviceItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.serviceItem:last-child {
   border-bottom: 1px solid var(--border-hairline);
 }
 
-.sectionTitle {
-  font-size: clamp(2.35rem, 4.6vw, 4.2rem);
-  line-height: 0.96;
-  letter-spacing: -0.026em;
+.serviceDot {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  border: 1px solid var(--ink-primary);
+  border-radius: 50%;
 }
 
-.sectionLead {
+.serviceTitle {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.serviceText {
+  margin-top: 4px;
   max-width: 44ch;
-  padding-bottom: 6px;
-  font-size: 0.98rem;
-  line-height: 1.65;
+  font-size: 0.88rem;
+  line-height: 1.6;
   color: var(--ink-secondary);
 }
 
-.sectionHeadRow {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: clamp(30px, 4vw, 48px);
-  padding-bottom: clamp(20px, 2.4vw, 28px);
-  border-bottom: 1px solid var(--border-hairline);
+.servicesCopy .arrow-link {
+  margin-top: 24px;
 }
 
-.sectionHeadRow > div {
-  max-width: 640px;
+.servicesMedia {
+  position: relative;
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+  background: var(--surface-subtle-strong);
 }
 
-.sectionHeadRow .sectionLead {
-  margin-top: 14px;
-  padding-bottom: 0;
-}
-
-/* 4. CONTINUUM BAND ---------------------------------------- */
-.continuumBand {
+/* 4. PROJECTS ----------------------------------------------- */
+.dark {
   padding: var(--section-pad) 0;
   background: var(--surface-ink);
   color: var(--ink-inverse);
 }
 
-.continuumTop {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: clamp(32px, 5vw, 76px);
-  align-items: center;
-}
-
-.continuumTitle {
-  max-width: 17ch;
-  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
-  line-height: 0.98;
-  letter-spacing: -0.026em;
+.dark .h2 {
   color: #ffffff;
 }
 
-.continuumLead {
-  margin: 20px 0 26px;
-  max-width: 46ch;
-  font-size: 0.98rem;
-  line-height: 1.68;
-  color: rgba(255, 255, 255, 0.68);
+.dark .eyebrow {
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.continuumMedia {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
+.dark .prose {
+  color: rgba(255, 255, 255, 0.72);
 }
 
-.continuumImage {
-  object-fit: cover;
+.sectionHead {
+  max-width: 640px;
+  margin-bottom: clamp(32px, 4vw, 48px);
 }
 
-.continuumMark {
-  margin-top: clamp(44px, 6vw, 76px);
-  padding-top: clamp(28px, 3.4vw, 40px);
-  border-top: 1px solid var(--border-inverse);
-}
-
-/* 5. STATS -------------------------------------------------- */
-.stats {
-  border-bottom: 1px solid var(--border-hairline);
-  background: var(--surface-page);
-}
-
-.statsGrid {
+.projectCards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 28px);
 }
 
-.stat {
+.projectCard {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: clamp(32px, 4vw, 52px) clamp(20px, 3vw, 44px) clamp(32px, 4vw, 52px) 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.stat + .stat {
-  padding-left: clamp(20px, 3vw, 44px);
-  border-left: 1px solid var(--border-hairline);
-}
-
-.statValue {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 5.6vw, 5rem);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.statLabel {
-  max-width: 24ch;
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-
-/* 6. RESEARCH ----------------------------------------------- */
-.research {
-  padding: var(--section-pad) 0;
-  background: var(--surface-subtle);
-}
-
-.researchGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 2.2vw, 30px);
-}
-
-.pubCard {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.pubCover {
-  display: block;
-}
-
-.pubMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: 14px;
-  margin-top: 14px;
-  border-top: 1px solid var(--border-hairline);
-}
-
-.pubCategory {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-}
-
-.pubCategory svg {
-  color: var(--color-accent-text);
-}
-
-.pubTitle {
-  font-family: var(--font-heading);
-  font-size: 0.94rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-}
-
-.pubTitle a {
-  transition: color var(--transition-base);
-}
-
-.pubTitle a:hover {
-  color: var(--color-accent-text);
-}
-
-.pubStatus {
-  font-family: var(--font-heading);
-  font-size: 0.74rem;
-  color: var(--ink-muted);
-}
-
-/* 7. PROGRAMMES --------------------------------------------- */
-.voices {
-  padding: var(--section-pad) 0;
-  background: var(--surface-page);
-}
-
-.voiceList {
-  margin-top: clamp(8px, 1vw, 12px);
-}
-
-.voiceRow {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(32px, 6vw, 92px);
-  align-items: center;
-  padding-block: clamp(36px, 4.6vw, 60px);
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.voiceRow:first-child {
-  border-top: 1px solid var(--border-hairline);
-}
-
-.voiceReverse .voiceFigure {
-  order: -1;
-}
-
-.voiceCopy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.voiceIndex {
-  margin-bottom: 16px;
-  font-family: var(--font-heading);
-  font-size: 0.74rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-}
-
-.voiceTitle {
-  max-width: 18ch;
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 2.9vw, 2.6rem);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.022em;
-}
-
-.voiceBody {
-  margin: 16px 0 22px;
-  max-width: 44ch;
-  font-size: 0.98rem;
-  line-height: 1.68;
-  color: var(--ink-secondary);
-}
-
-.voiceFigure {
-  margin: 0;
-}
-
-.voiceMedia {
+.projectMedia {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--surface-subtle);
 }
 
-.voiceImage {
-  object-fit: cover;
+.projectMedia img {
   transition: transform 800ms var(--ease-editorial);
 }
 
-.voiceFigure:hover .voiceImage {
-  transform: scale(1.02);
+.projectCard:hover .projectMedia img {
+  transform: scale(1.03);
 }
 
-.voiceCaption {
+.projectBody {
   display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  margin-top: 9px;
-  padding-top: 9px;
-  border-top: 1px solid var(--border-hairline);
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 24px 26px;
+}
+
+.projectTitle {
   font-family: var(--font-heading);
-  font-size: 0.72rem;
-  line-height: 1.4;
-  color: var(--ink-muted);
-}
-
-/* 8. PARTNERSHIPS ------------------------------------------- */
-.partnersSection {
-  padding: var(--section-pad) 0;
-  background: var(--surface-subtle);
-  border-top: 1px solid var(--border-hairline);
-}
-
-.partnersTop {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(32px, 5.5vw, 84px);
-  align-items: end;
-  padding-bottom: clamp(32px, 4.5vw, 52px);
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.partnersTitle {
-  max-width: 20ch;
-  font-size: clamp(2.1rem, 3.9vw, 3.4rem);
-  line-height: 0.99;
-  letter-spacing: -0.024em;
-}
-
-.partnersAside {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.partnersLead {
-  max-width: 48ch;
-  font-size: 0.96rem;
-  line-height: 1.68;
-  color: var(--ink-secondary);
-}
-
-.partnersNote {
-  max-width: 48ch;
-  font-size: 0.88rem;
-  line-height: 1.65;
-  color: var(--ink-muted);
-}
-
-.partnersNote strong {
-  color: var(--ink-primary);
+  font-size: 1.2rem;
   font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #ffffff;
 }
 
-.partnersGrid {
+.projectText {
+  margin: 10px 0 18px;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* 5. DONATIONS ---------------------------------------------- */
+.donationsGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(20px, 2.8vw, 36px);
-  padding-top: clamp(28px, 3.6vw, 40px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
 }
 
-.partnerCol {
+.donationsCopy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-hairline-strong);
 }
 
-.partnerIcon {
+.donationLegend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  width: 100%;
+  margin-top: 30px;
+  list-style: none;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.legendBox {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.legendValue {
+  margin-left: auto;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.donationsChart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.donut {
+  width: min(100%, 340px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(circle, transparent 0 53%, #000 53.4%);
+  mask: radial-gradient(circle, transparent 0 53%, #000 53.4%);
+}
+
+.donutCaption {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.donutCaption strong {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* 6. CTA ---------------------------------------------------- */
+.cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(320px, 34vw, 440px);
+  overflow: hidden;
+  background: var(--surface-ink);
+}
+
+.ctaImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.ctaScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.62) 0%,
+    rgba(10, 10, 10, 0.72) 100%
+  );
+}
+
+.ctaContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding-block: clamp(64px, 8vw, 104px);
+  text-align: center;
+}
+
+.ctaTitle {
+  max-width: 22ch;
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.2vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* 7. EVENTS ------------------------------------------------- */
+.events {
+  padding: var(--section-pad) 0;
+  background: var(--surface-page);
+}
+
+.eventsHead {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: clamp(28px, 3.6vw, 40px);
+}
+
+.eventsTitle {
+  flex: none;
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.eventsRule {
+  flex: 1;
+  height: 1px;
+  background: var(--border-hairline);
+}
+
+.eventCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 30px);
+}
+
+.eventCard {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 32px);
+  padding: clamp(22px, 2.6vw, 30px);
+  background: var(--color-signal);
+  color: var(--ink-primary);
+}
+
+.eventDate {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid var(--ink-primary);
+}
+
+.eventDay {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.eventMonth {
+  margin-top: 4px;
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.eventCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.eventKicker {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.6);
+}
+
+.eventLabel {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.eventArrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  margin-bottom: 16px;
-  border: 1px solid var(--border-hairline-strong);
-  color: var(--color-accent-text);
+  width: 34px;
+  height: 34px;
+  margin-top: 4px;
+  border: 1px solid var(--ink-primary);
+  border-radius: 50%;
+  color: var(--ink-primary);
   transition:
-    color var(--transition-base),
-    border-color var(--transition-base);
+    background-color var(--transition-base),
+    color var(--transition-base);
 }
 
-.partnerCol:hover .partnerIcon {
-  border-color: var(--color-accent-text);
+.eventArrow svg {
+  width: 15px;
+  height: 15px;
 }
 
-.partnerGroup {
-  font-family: var(--font-heading);
-  font-size: 0.96rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  margin-bottom: 10px;
-  max-width: 20ch;
+.eventCard:hover .eventArrow {
+  background: var(--ink-primary);
+  color: #ffffff;
 }
 
-.partnerRole {
-  flex: 1;
-  max-width: 32ch;
-  font-size: 0.88rem;
-  line-height: 1.62;
-  color: var(--ink-secondary);
-}
-
-.partnerLink {
-  margin-top: 16px;
-  font-size: 0.84rem;
-}
-
-/* RESPONSIVE ------------------------------------------------ */
-@media (max-width: 1120px) {
-  .researchGrid,
-  .partnersGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 28px;
-  }
-
-  .heroGrid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  }
-}
-
-@media (max-width: 900px) {
-  .heroGrid {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-
-  .heroTitle {
-    max-width: 14ch;
-  }
-
-  .heroFigure {
-    max-width: 540px;
-  }
-
-  .statementGrid,
-  .sectionHead,
-  .continuumTop,
-  .voiceRow,
-  .partnersTop {
-    grid-template-columns: 1fr;
-  }
-
-  .statementGrid,
-  .continuumTop {
-    gap: 28px;
-  }
-
-  .voiceRow {
-    gap: 24px;
-  }
-
-  .voiceReverse .voiceFigure {
-    order: 0;
-  }
-
-  .sectionHead {
-    gap: 20px;
-  }
-
-  .sectionHeadRow {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-  }
-
-  .statsGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .stat {
-    padding-inline: 0;
-  }
-
-  .stat + .stat {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--border-hairline);
-  }
-
-  .partnersGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .heroMeta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .heroTitle {
-    font-size: clamp(2.7rem, 12.5vw, 3.9rem);
-  }
-
-  .heroContinuum {
-    margin-top: 34px;
-  }
-
-  .researchGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .pubCard {
-    max-width: 420px;
-  }
-
-  .voiceRow {
-    padding-block: 30px;
-  }
-
-  .voiceCaption span:last-child {
-    display: none;
-  }
-}
-
-/* 9. FOLLOW ------------------------------------------------ */
+/* 8. FOLLOW ------------------------------------------------- */
 .follow {
-  padding: clamp(48px, 6vw, 82px) 0;
+  padding: clamp(48px, 6vw, 84px) 0;
   border-top: 1px solid var(--border-hairline);
   background: var(--surface-page);
 }
@@ -645,19 +676,108 @@
 }
 
 .followCopy {
-  max-width: 56ch;
+  max-width: 54ch;
 }
 
 .followTitle {
-  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
 }
 
 .followLead {
-  margin-top: 10px;
+  margin-top: 12px;
   max-width: 52ch;
-  font-size: 0.96rem;
-  line-height: 1.65;
+  font-size: 0.95rem;
+  line-height: 1.66;
   color: var(--ink-secondary);
+}
+
+/* RESPONSIVE ------------------------------------------------ */
+@media (max-width: 1024px) {
+  .projectCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .aboutGrid,
+  .servicesGrid,
+  .donationsGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .aboutMedia,
+  .servicesMedia {
+    aspect-ratio: 4 / 3;
+    order: -1;
+  }
+
+  .servicesMedia {
+    order: 0;
+  }
+
+  .projectCards {
+    grid-template-columns: 1fr;
+  }
+
+  .eventCards {
+    grid-template-columns: 1fr;
+  }
+
+  .donationsChart {
+    order: -1;
+  }
+
+  .donut {
+    width: min(100%, 280px);
+  }
+}
+
+@media (max-width: 640px) {
+  .heroFrame {
+    min-height: 78vh;
+  }
+
+  .heroBody {
+    padding-block: 120px 36px;
+  }
+
+  .heroTitle {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .heroBtns .heroPrimary,
+  .heroBtns .heroGhost,
+  .ctaActions .ctaPrimary,
+  .ctaActions .ctaGhost {
+    width: 100%;
+  }
+
+  .heroBtns,
+  .ctaActions {
+    width: 100%;
+  }
+
+  .heroStats {
+    flex-direction: column;
+    margin-top: -28px;
+  }
+
+  .heroStat {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .donationLegend {
+    grid-template-columns: 1fr;
+  }
+
+  .eventsHead {
+    gap: 16px;
+  }
 }

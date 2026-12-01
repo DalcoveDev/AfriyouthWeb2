@@ -15,22 +15,25 @@ export default function InsightsPage() {
     <>
       <PageHeader
         variant="split"
+        eyebrow="Insights"
         title="Research Reports, Policy Solutions & Strategic Foresight"
         image="/images/insights-library-research.jpg"
         imageAlt="Two students reading and taking notes together in a library"
         lead="AfriYouth’s intellectual architecture translates empirical field evidence and 2050 scenario planning into clear resources for policymakers, institutions, and innovators."
       />
 
-      <section className={styles.section}>
+      {/* LIBRARY */}
+      <section className={styles.shelf}>
         <div className="container">
           <InsightsShelf paged />
         </div>
       </section>
 
-      <section className={styles.mist}>
-        <div className={`container ${styles.split}`}>
+      {/* FEATURED SERIES — cream band with an ink publications card */}
+      <section className={styles.feature}>
+        <div className={`container ${styles.featureGrid}`}>
           <div>
-            <span className="section-rule" aria-hidden="true" />
+            <span className={styles.eyebrow}>Africa 2050 Futures Series</span>
             <h2 className={styles.h2}>
               Africa’s Youth Workforce in 2050: Four Possible Futures
             </h2>
@@ -43,7 +46,8 @@ export default function InsightsPage() {
           </div>
 
           <div className={styles.card}>
-            <h3 className={styles.h3}>Commissioned &amp; Upcoming Publications</h3>
+            <span className={styles.cardEyebrow}>Publications</span>
+            <h3 className={styles.cardTitle}>Commissioned &amp; Upcoming Publications</h3>
             <p className={styles.cardBody}>
               Downloadable PDFs and full datasets will be added to this library once each
               research study or policy brief completes peer review and organizational release.

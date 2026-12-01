@@ -6,6 +6,8 @@ interface PageHeaderProps {
   lead: string;
   image: string;
   imageAlt: string;
+  /** Small uppercase label above the title, in the reference's eyebrow style. */
+  eyebrow?: string;
   /**
    * Retained for call-site compatibility. Every route now uses the same
    * editorial opening so the site reads as one publication.
@@ -13,26 +15,31 @@ interface PageHeaderProps {
   variant?: 'immersion' | 'split';
 }
 
-export default function PageHeader({ title, lead, image, imageAlt }: PageHeaderProps) {
+export default function PageHeader({
+  title,
+  lead,
+  image,
+  imageAlt,
+  eyebrow,
+}: PageHeaderProps) {
   return (
-    <section className={styles.opening}>
-      <div className={`container ${styles.inner}`}>
-        <div className={styles.copy}>
+    <section className={styles.intro}>
+      <div className={`container ${styles.grid}`}>
+        <div>
+          {eyebrow ? <span className={styles.eyebrow}>{eyebrow}</span> : null}
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.lead}>{lead}</p>
         </div>
 
-        <figure className={styles.figure}>
-          <div className={styles.media}>
-            <Image
-              src={image}
-              alt={imageAlt}
-              fill
-              priority
-              sizes="(max-width: 1320px) 100vw, 1320px"
-              className={styles.image}
-            />
-          </div>
+        <figure className={styles.media}>
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            priority
+            sizes="(max-width: 900px) 100vw, 45vw"
+            className={styles.image}
+          />
         </figure>
       </div>
     </section>

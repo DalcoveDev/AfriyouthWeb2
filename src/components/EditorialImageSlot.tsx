@@ -2,7 +2,7 @@ import Image from 'next/image';
 import styles from './EditorialImageSlot.module.css';
 
 interface EditorialImageSlotProps {
-  /** Provide a verified organizational image path (e.g. "/images/hero-lab.jpg") when ready */
+  /** Verified organisational image path from /public/images (e.g. "/images/our-work-science-lab.jpg") */
   src?: string;
   alt: string;
   aspectRatio?: '16/10' | '4/5' | '3/2' | '3/4';

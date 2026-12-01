@@ -1,19 +1,21 @@
+/* Palette taken from the chosen design reference. Brand typefaces are
+   unchanged: Poppins carries the wordmark and headings, Gilroy body copy. */
 :root {
   /* ---------- Brand source palette ---------- */
-  --brand-blue: #0301ff;
-  --brand-duke-blue: #0200a7;
-  --brand-magenta: #c723df;
-  --brand-magenta-ink: #9e15b6; /* AA-safe magenta for small text on light */
-  --brand-ink: #0d0624;
-  --brand-lavender: #c9c8ff;
+  --brand-blue: #1d4ed8;
+  --brand-duke-blue: #1e3a8a;
+  --brand-magenta: #f472b6;
+  --brand-magenta-ink: #be185d;
+  --brand-ink: #0a0a0a;
+  --brand-lavender: #9aa0ff;
   --brand-mist: #f3f3f6;
   --brand-mist-strong: #e9e9ef;
 
   /* ---------- Semantic colour ---------- */
   --color-accent: var(--brand-blue);
-  --color-accent-hover: var(--brand-duke-blue);
-  --color-accent-text: var(--brand-duke-blue);
-  --color-signal: var(--brand-magenta);
+  --color-accent-hover: #1e40af;
+  --color-accent-text: var(--brand-blue);
+  --color-signal: #fbbf24;
   --color-accent-inverse: var(--brand-lavender);
 
   /* ---------- Surfaces ---------- */
@@ -23,6 +25,7 @@
   --surface-subtle-strong: var(--brand-mist-strong);
   --surface-ink: var(--brand-ink);
   --surface-trust: var(--brand-ink);
+  --surface-tint: #fdf6e3; /* soft cream used for "What We Do" band */
 
   /* ---------- Ink ---------- */
   --ink-primary: var(--brand-ink);
@@ -32,11 +35,13 @@
   --ink-inverse-muted: rgba(255, 255, 255, 0.72);
 
   /* ---------- Lines ---------- */
-  --border-hairline: rgba(13, 6, 36, 0.13);
-  --border-hairline-strong: rgba(13, 6, 36, 0.28);
+  --border-hairline: rgba(10, 10, 10, 0.13);
+  --border-hairline-strong: rgba(10, 10, 10, 0.28);
   --border-inverse: rgba(255, 255, 255, 0.18);
 
   /* ---------- Typography (brand guidelines) ---------- */
+  /* Brand wordmark, logo, and logo-adjacent mark text keep Poppins.
+     Everything else is tuned to the reference. */
   --font-display: var(--font-poppins), 'Poppins', 'Helvetica Neue', Arial, sans-serif;
   --font-heading: var(--font-poppins), 'Poppins', 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'Gilroy', var(--font-poppins), 'Helvetica Neue', Arial, sans-serif;
@@ -65,10 +70,10 @@
   --color-cream-soft: #faf9fe;
   --color-grey-50: var(--surface-subtle-strong);
   --color-green-900: var(--brand-ink);
-  --color-green-800: var(--brand-duke-blue);
+  --color-green-800: var(--brand-blue);
   --color-blue: var(--brand-blue);
-  --color-duke-blue: var(--brand-duke-blue);
+  --color-duke-blue: var(--brand-blue);
   --color-dark-purple: var(--brand-ink);
-  --color-steel-pink: var(--brand-magenta);
+  --color-steel-pink: #fbbf24;
   --color-white: #ffffff;
 }

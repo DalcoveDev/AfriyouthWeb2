@@ -14,18 +14,19 @@ export default function FaqPage() {
   return (
     <>
       <PageHeader
-        variant="split"
+        eyebrow="FAQ"
         title="Clarity on Programs, Participation & Partnerships"
         image="/images/faq-laptop-remote.jpg"
         imageAlt="Woman reading on a laptop at a desk at home"
         lead="Quick answers for young innovators, universities, policymakers, and institutional partners exploring how AfriYouth works."
       />
 
-      <section className={styles.section}>
+      {/* QUESTIONS */}
+      <section className={styles.questions}>
         <div className={`container ${styles.split}`}>
           <div className={styles.intro}>
-            <span className="section-rule" aria-hidden="true" />
-            <h2 className={styles.h2}>Common Questions</h2>
+            <span className={styles.eyebrow}>Common questions</span>
+            <h2 className={styles.h2}>What people ask us first</h2>
             <p className={styles.prose}>
               AfriYouth Innovation Labs bridges research, policy, human-centered design,
               entrepreneurship, and strategic foresight. Below are the questions we hear most
@@ -37,20 +38,19 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <section className={styles.mist}>
-        <div className="container">
-          <div className={styles.ctaCard}>
-            <div>
-              <h3 className={styles.ctaTitle}>Still have a question?</h3>
-              <p className={styles.ctaText}>
-                Reach out to discuss participation, research collaboration, or institutional
-                partnerships with the AfriYouth team.
-              </p>
-            </div>
-            <ArrowLink href="/contact" inverse>
-              Contact AfriYouth
-            </ArrowLink>
+      {/* CLOSING — ink band, matching the other pages */}
+      <section className={styles.closing}>
+        <div className={`container ${styles.closingInner}`}>
+          <div>
+            <h2 className={styles.closingTitle}>Still have a question?</h2>
+            <p className={styles.closingText}>
+              Reach out to discuss participation, research collaboration, or institutional
+              partnerships with the AfriYouth team.
+            </p>
           </div>
+          <ArrowLink href="/contact" inverse>
+            Contact AfriYouth
+          </ArrowLink>
         </div>
       </section>
     </>

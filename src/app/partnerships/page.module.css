@@ -1,20 +1,19 @@
-/* Partnerships — open editorial hairline layout & institutional advisory */
+/* Partnerships page — refreshed layout system */
 
 .section {
   padding: var(--section-pad) 0;
   background: var(--surface-page);
 }
 
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
+.mist {
+  padding: var(--section-pad) 0;
+  background: var(--surface-subtle);
 }
 
-.rail {
-  position: sticky;
-  top: 112px;
+.dark {
+  padding: var(--section-pad) 0;
+  background: var(--color-green-900);
+  color: var(--color-white);
 }
 
 .h2 {
@@ -26,93 +25,141 @@
 
 .prose {
   font-size: 0.98rem;
-  line-height: 1.66;
+  line-height: 1.65;
   color: var(--ink-secondary);
-  max-width: 46ch;
-  margin-bottom: 24px;
+  max-width: 60ch;
+  margin-bottom: 18px;
+}
+
+.note {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  max-width: 58ch;
+  padding-left: 16px;
+  border-left: 1px solid var(--border-hairline-strong);
+}
+
+.sectionHeader {
+  max-width: 720px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.sectionFooter {
+  margin-top: 36px;
 }
 
 .pathways {
   list-style: none;
-  border-top: 1px solid var(--border-hairline-strong);
+  margin-top: 32px;
 }
 
 .pathway {
-  padding: clamp(24px, 3vw, 34px) 0;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .pathwayTitle {
-  font-size: clamp(1.18rem, 1.85vw, 1.38rem);
-  letter-spacing: -0.02em;
-  line-height: 1.24;
-  margin-bottom: 10px;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  margin-bottom: 12px;
 }
 
 .pathwayDetail {
-  font-size: 0.96rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--ink-secondary);
-  max-width: 62ch;
+  margin-bottom: 12px;
 }
 
 .deliverables {
-  margin-top: 14px;
-  font-family: var(--font-heading);
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--color-accent-text);
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
 }
 
+/* Rail / sidebar */
+.rail {
+  position: sticky;
+  top: 80px;
+  align-self: flex-start;
+}
+
+.h2 {
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  letter-spacing: -0.022em;
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+.prose {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 60ch;
+  margin-bottom: 18px;
+}
+
+/* Advisory section */
 .advisory {
   padding: var(--section-pad) 0;
-  background: var(--surface-subtle);
-  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-tint);
 }
 
 .advisoryGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: clamp(32px, 5vw, 72px);
 }
 
-.advisoryCol + .advisoryCol {
-  padding-left: clamp(0px, 3vw, 48px);
-  border-left: 1px solid var(--border-hairline);
+.advisoryCol {
+  flex: 1;
 }
 
 .advisoryTitle {
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
-  letter-spacing: -0.022em;
-  line-height: 1;
-  margin-bottom: 14px;
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
+  margin-bottom: 16px;
 }
 
 .advisoryBody {
-  font-size: 0.96rem;
-  line-height: 1.68;
+  font-size: 1rem;
+  line-height: 1.7;
   color: var(--ink-secondary);
-  max-width: 54ch;
+  margin-bottom: 24px;
 }
 
-.advisoryBody strong {
-  color: var(--ink-primary);
+/* Closing section */
+.section-ink {
+  background: var(--color-green-900);
+  color: var(--color-white);
 }
 
-@media (max-width: 960px) {
-  .split,
+.closingInner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 80px) 0;
+}
+
+.closingTitle {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 24px;
+}
+
+.closingText {
+  max-width: 56ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
   .advisoryGrid {
     grid-template-columns: 1fr;
   }
+}
 
-  .rail {
-    position: static;
-  }
-
-  .advisoryCol + .advisoryCol {
-    padding-left: 0;
-    border-left: none;
-    padding-top: 28px;
-    border-top: 1px solid var(--border-hairline);
+@media (max-width: 620px) {
+  .advisoryTitle {
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
   }
 }

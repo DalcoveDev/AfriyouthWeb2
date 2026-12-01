@@ -1,56 +1,82 @@
-/* Contact inquiry form — refreshed layout system */
+/* Contact inquiry form — reference styling: two columns, underline
+   inputs, boxed message area, amber submit button. */
 
 .form {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: clamp(22px, 3vw, 34px);
-  background: var(--color-white);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 48px);
+  row-gap: 26px;
+  align-items: start;
 }
 
 .intro {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-bottom: 16px;
+  gap: 8px;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--border-hairline);
 }
+
 .introText {
+  max-width: 60ch;
   font-size: 0.94rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink-secondary);
-  max-width: 52ch;
+}
+
+.introText strong {
+  font-weight: 600;
+  color: var(--ink-primary);
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Message field spans the full width. */
+.field:last-of-type {
+  grid-column: 1 / -1;
 }
 
 .field label {
   font-family: var(--font-heading);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--ink-secondary);
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
 }
 
 .field input,
-.field select,
-.field textarea {
+.field select {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border-hairline-strong);
+  padding: 9px 2px 11px;
+  border: 0;
+  border-bottom: 1px solid var(--border-hairline-strong);
+  border-radius: 0;
+  background: transparent;
   font-family: var(--font-body);
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   color: var(--ink-primary);
-  background: var(--surface-page);
   transition: border-color var(--transition-base);
 }
 
 .field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: 0;
+  background: var(--surface-page);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink-primary);
   resize: vertical;
-  min-height: 132px;
+  min-height: 160px;
+  transition: border-color var(--transition-base);
 }
 
 .field input::placeholder,
@@ -65,42 +91,92 @@
   border-color: var(--ink-primary);
 }
 
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
 .submitBtn {
-  align-self: flex-start;
-  margin-top: 4px;
+  grid-column: 1 / -1;
+  justify-self: center;
+  min-height: 50px;
+  margin-top: 10px;
+  padding: 15px 40px;
+  border-radius: 0;
+  border: 1px solid var(--color-signal);
+  background: var(--color-signal);
+  color: var(--ink-primary);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.submitBtn:hover {
+  background: #f5b115;
+  border-color: #f5b115;
+  color: var(--ink-primary);
 }
 
 .confirmation {
+  padding: clamp(26px, 3.4vw, 40px);
   background: var(--surface-ink);
   color: var(--color-white);
-  padding: clamp(24px, 3.4vw, 36px);
 }
 
 .confirmation h3 {
-  margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.6vw, 2rem);
-  font-weight: 600;
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.14;
   letter-spacing: -0.02em;
-  line-height: 1.05;
   color: var(--color-white);
 }
 
 .confirmation p {
+  max-width: 56ch;
+  margin-bottom: 22px;
   font-size: 0.96rem;
   line-height: 1.65;
   color: var(--ink-inverse-muted);
-  margin-bottom: 22px;
+}
+
+.confirmation a {
+  color: var(--color-signal);
+  border-bottom: 1px solid currentColor;
 }
 
 .confirmation code {
-  font-size: 0.9em;
   padding: 1px 5px;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.12);
+  font-size: 0.9em;
 }
 
 .resetBtn {
   padding: 12px 24px;
   font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+  .form {
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+  }
+
+  .field:last-of-type {
+    grid-column: auto;
+  }
+
+  .submitBtn {
+    width: 100%;
+    justify-self: stretch;
+  }
 }

@@ -38,6 +38,7 @@ export default function ApproachPage() {
     <>
       <PageHeader
         variant="split"
+        eyebrow="Our approach"
         title="Connecting Research, Policy, Human-Centered Design, Entrepreneurship & Foresight"
         image="/images/approach-strategy-board.jpg"
         imageAlt="Two colleagues mapping a strategy framework on a chalkboard"

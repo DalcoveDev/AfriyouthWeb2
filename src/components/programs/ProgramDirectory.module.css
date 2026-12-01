@@ -23,8 +23,8 @@
 }
 
 .accuracyNote {
-  background: var(--surface-subtle);
-  border-left: 1px solid var(--border-hairline-strong);
+  background: var(--surface-tint);
+  border-left: 2px solid var(--color-signal);
   padding: 18px 22px;
   font-size: 0.9rem;
   line-height: 1.6;
@@ -61,8 +61,8 @@
   left: 0;
   right: 0;
   bottom: -15px;
-  height: 1px;
-  background: var(--ink-primary);
+  height: 2px;
+  background: var(--color-signal);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--transition-base);
@@ -209,52 +209,59 @@
   padding-top: 0;
 }
 
-/* Experiential Learning Spotlight */
+/* Experiential Learning Spotlight — ink band from the reference */
 .simulationSection {
   margin-top: clamp(56px, 7vw, 88px);
   padding: clamp(36px, 5vw, 64px);
-  background: var(--surface-subtle);
+  background: var(--surface-ink);
+  color: var(--ink-inverse);
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(32px, 5vw, 68px);
   align-items: start;
 }
 
+.simulationSection :global(.section-rule) {
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+
 .simulationTitle {
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   letter-spacing: -0.022em;
-  line-height: 1;
+  line-height: 1.06;
   margin-bottom: 14px;
+  color: #ffffff;
 }
 
 .simulationLead {
   font-size: 0.95rem;
   line-height: 1.65;
-  color: var(--ink-secondary);
+  color: rgba(255, 255, 255, 0.74);
   margin-bottom: 14px;
 }
 
 .simulationLead strong {
-  color: var(--ink-primary);
+  color: #ffffff;
 }
 
 .simulationChain {
   margin: 16px 0;
   padding: 14px 18px;
-  background: var(--color-white);
-  border-left: 1px solid var(--border-hairline-strong);
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 2px solid var(--color-signal);
   font-family: var(--font-heading);
   font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.5;
-  color: var(--ink-primary);
+  color: #ffffff;
 }
 
 .simulationList {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--border-hairline-strong);
+  border-top: 1px solid var(--border-inverse);
 }
 
 .simulationStep {
@@ -262,21 +269,21 @@
   align-items: baseline;
   gap: 12px;
   padding: 14px 12px 14px 0;
-  border-bottom: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-inverse);
 }
 
 .stepNum {
   font-family: var(--font-heading);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--color-accent-text);
+  color: var(--color-signal);
   flex-shrink: 0;
 }
 
 .stepText {
   font-size: 0.92rem;
   line-height: 1.45;
-  color: var(--ink-primary);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 @media (max-width: 960px) {

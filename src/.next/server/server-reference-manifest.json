@@ -1,0 +1,52 @@
+{
+  "node": {
+    "80295f870c9f6baff8c8317704552916434eba1c53": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 61143,
+          "async": false
+        },
+        "app/about/page": {
+          "moduleId": 47466,
+          "async": false
+        },
+        "app/approach/page": {
+          "moduleId": 15698,
+          "async": false
+        },
+        "app/contact/page": {
+          "moduleId": 49929,
+          "async": false
+        },
+        "app/faq/page": {
+          "moduleId": 50178,
+          "async": false
+        },
+        "app/insights/page": {
+          "moduleId": 61506,
+          "async": false
+        },
+        "app/our-work/page": {
+          "moduleId": 19462,
+          "async": false
+        },
+        "app/page": {
+          "moduleId": 11977,
+          "async": false
+        },
+        "app/partnerships/page": {
+          "moduleId": 79385,
+          "async": false
+        },
+        "app/programs/page": {
+          "moduleId": 36077,
+          "async": false
+        }
+      },
+      "filename": "src/components/Footer.tsx",
+      "exportedName": "$$RSC_SERVER_CACHE_0"
+    }
+  },
+  "edge": {},
+  "encryptionKey": "9c/rkiHHCnVgnKbyDyvNcbeDu/qoafS3GWDGeaiXJDE="
+}

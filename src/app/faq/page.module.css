@@ -1,75 +1,121 @@
-/* FAQ — refreshed layout system */
+/* ============================================================
+   FAQ — reference palette. Sticky intro column beside the
+   questions, then one ink band to close.
+   Brand typefaces unchanged: Poppins headings, Gilroy body.
+   ============================================================ */
 
-.section {
-  padding: var(--section-pad) 0;
+.questions {
+  padding: 0 0 var(--section-pad);
   background: var(--surface-page);
 }
 
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(32px, 6vw, 88px);
   align-items: start;
 }
 
 .intro {
   position: sticky;
-  top: 112px;
+  top: 96px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
 }
 
 .h2 {
-  font-size: clamp(2rem, 3.4vw, 2.9rem);
-  letter-spacing: -0.022em;
-  line-height: 1;
-  margin-bottom: 16px;
+  max-width: 14ch;
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin-bottom: 18px;
+  color: var(--ink-primary);
 }
 
 .prose {
-  font-size: 0.98rem;
-  line-height: 1.66;
+  max-width: 42ch;
+  font-size: 0.94rem;
+  line-height: 1.7;
   color: var(--ink-secondary);
-  max-width: 46ch;
 }
 
-.mist {
+/* ---------- Ink closing band ---------- */
+
+.closing {
   padding: var(--section-pad) 0;
-  background: var(--surface-subtle);
-}
-
-.ctaCard {
   background: var(--surface-ink);
-  color: var(--color-white);
-  padding: clamp(28px, 4vw, 48px);
+  color: var(--ink-inverse);
+}
+
+.closingInner {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
   flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(20px, 4vw, 56px);
 }
 
-.ctaTitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  font-weight: 600;
-  letter-spacing: -0.022em;
-  line-height: 1;
-  color: var(--color-white);
-  margin-bottom: 8px;
+.closingTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin-bottom: 14px;
+  color: #ffffff;
 }
 
-.ctaText {
+.closingText {
+  max-width: 52ch;
   font-size: 0.98rem;
-  line-height: 1.65;
-  color: var(--ink-inverse-muted);
-  max-width: 56ch;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.74);
 }
 
-@media (max-width: 960px) {
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
   .split {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
 
   .intro {
     position: static;
+  }
+
+  .h2,
+  .prose {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .h2 {
+    font-size: clamp(1.75rem, 8.5vw, 2.3rem);
+  }
+
+  .closingInner {
+    align-items: flex-start;
   }
 }

@@ -1,87 +1,68 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import CountUpStat from '@/components/home/CountUpStat';
-import LabStoriesRail from '@/components/home/LabStoriesRail';
-import PublicationCover from '@/components/home/PublicationCover';
 import ArrowLink from '@/components/ArrowLink';
-import ContinuumMark from '@/components/ContinuumMark';
-import LineIcon, { PUBLICATION_CATEGORY_ICONS } from '@/components/LineIcon';
-import PartnerOrganizations from '@/components/PartnerOrganizations';
-import PartnerPillarIcon from '@/components/PartnerPillarIcon';
-import Testimonials from '@/components/Testimonials';
 import SocialLinks from '@/components/SocialLinks';
-import { HOMEPAGE_STATS, PUBLICATION_CONCEPTS } from '@/data/homepage';
+import { ACCELERATOR_STAGES } from '@/data/homepage';
 import styles from './page.module.css';
 
-const VOICE_FEATURES = [
+const PROJECT_IMAGES = [
+  '/images/home-design-workshop.jpg',
+  '/images/home-engineering-lab.jpg',
+  '/images/programs-tech-workshop.jpg',
+];
+
+const PROJECT_CARDS = ACCELERATOR_STAGES.slice(0, 3).map((stage, index) => ({
+  ...stage,
+  image: PROJECT_IMAGES[index],
+}));
+
+const DONATION_SLICES = [
+  { label: 'Evidence & insight', value: 40, color: '#1d4ed8' },
+  { label: 'Design & policy', value: 25, color: '#9aa0ff' },
+  { label: 'Capital & scale', value: 15, color: '#6d6880' },
+  { label: 'Field pilots', value: 10, color: '#fbbf24' },
+  { label: 'Learning & MEL', value: 10, color: '#f472b6' },
+];
+
+const DONUT_GRADIENT = (() => {
+  let cursor = 0;
+  const stops = DONATION_SLICES.map((slice) => {
+    const from = cursor;
+    cursor += slice.value;
+    return `${slice.color} ${from}% ${cursor}%`;
+  });
+  return `conic-gradient(${stops.join(', ')})`;
+})();
+
+const SERVICES = [
   {
-    id: 'policy-challenge',
-    index: '01',
-    title: 'The Policy Innovation Challenge',
-    body: 'Young analysts diagnose a real policy bottleneck with empirical evidence and pitch a working prototype to institutions at Policy Innovation Demo Day.',
-    href: '/programs#policy-challenge',
-    linkLabel: 'See the challenge',
-    image: '/images/partnerships-meeting.jpg',
-    alt: 'Young policy analysts and institutional leaders collaborating around a meeting table',
+    title: 'Community research',
+    text: 'Field evidence gathered with young people, not about them.',
   },
   {
-    id: 'e2i-accelerator',
-    index: '02',
-    title: 'The Evidence-to-Impact Accelerator',
-    body: 'A single 10-stage continuum carrying community insight through research, human-centred design, policy, finance and scale — so strong ideas never stall at the pilot stage.',
-    href: '/programs#e2i-accelerator',
-    linkLabel: 'Explore the accelerator',
-    image: '/images/home-design-workshop.jpg',
-    alt: 'Team mapping ideas with sticky notes around a table during a design workshop',
+    title: 'Human-centred design',
+    text: 'Solutions shaped around lived realities and tested early.',
   },
   {
-    id: 'employability-academy',
-    index: '03',
-    title: 'The Employability Bootcamp',
-    body: 'A mandatory 10-step career simulation — from ATS-ready applications and psychometric testing to case studies and salary negotiation — built for graduates entering work.',
-    href: '/programs#employability-academy',
-    linkLabel: 'Explore the academy',
-    image: '/images/programs-tech-workshop.jpg',
-    alt: 'Graduates assembling and testing technical systems at a workshop bench',
+    title: 'Policy & governance',
+    text: 'Briefs and business cases institutions can act on.',
+  },
+  {
+    title: 'Enterprise & finance',
+    text: 'Validated ventures connected to funders and partners.',
   },
 ];
 
-const PARTNER_PILLARS = [
-  {
-    group: 'Development foundations and funders',
-    icon: 'funders',
-    role: 'Commission baseline studies, youth surveys and M&E frameworks, or back validated solutions along the 10-stage pipeline.',
-    href: '/partnerships',
-    linkLabel: 'Commission research or funding',
-  },
-  {
-    group: 'Universities and academic partners',
-    icon: 'university',
-    role: 'Deploy the University Employability Programme, mandatory simulation cohorts and collaborative policy research.',
-    href: '/programs#employability-academy',
-    linkLabel: 'University partnerships',
-  },
-  {
-    group: 'Public-sector and policy institutions',
-    icon: 'policy',
-    role: 'Co-host thematic Policy Innovation Challenges, regulatory diagnostics and Africa 2050 scenario dialogues.',
-    href: '/programs#policy-challenge',
-    linkLabel: 'Co-host a challenge',
-  },
-  {
-    group: 'Young founders and venture builders',
-    icon: 'founders',
-    role: 'Advance community-driven ideas through human-centred design, prototyping, market validation and investor readiness.',
-    href: '/our-work#venture-lab',
-    linkLabel: 'Explore the Venture Lab',
-  },
-] as const;
+const EVENTS = [
+  { day: '28', month: 'MAY', title: 'Policy Innovation Demo Day' },
+  { day: '15', month: 'JUN', title: 'Employability Bootcamp' },
+];
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. HERO — full-bleed documentary image with overlaid heading */}
-      <section className={styles.hero} data-snap-root>
+      {/* 1. HERO */}
+      <section className={styles.hero}>
         <div className={styles.heroFrame}>
           <Image
             src="/images/field-engineers-greenhouse.jpg"
@@ -101,255 +82,233 @@ export default function HomePage() {
                 An African research, human-centred design and policy lab working with young
                 people to turn community evidence into lasting systems change.
               </p>
-              <ArrowLink href="/our-work" inverse>
-                What we do
-              </ArrowLink>
+              <div className={styles.heroBtns}>
+                <ArrowLink href="/our-work" inverse className={styles.heroPrimary}>
+                  What we do
+                </ArrowLink>
+                <ArrowLink href="/programs" inverse className={styles.heroGhost}>
+                  Play video
+                </ArrowLink>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <div className={`container ${styles.heroStats}`}>
+          <div className={styles.heroStat}>
+            <CountUpStat value="10" className={styles.statValue} />
+            <span className={styles.statLabel}>
+              Stages, from community discovery to continental scale
+            </span>
+          </div>
+          <div className={styles.heroStat}>
+            <CountUpStat value="05" className={styles.statValue} />
+            <span className={styles.statLabel}>Integrated labs working as one continuum</span>
           </div>
         </div>
       </section>
 
-      {/* 2. MISSION — one statement, two supporting paragraphs */}
-      <section className={styles.statement}>
-        <div className={`container ${styles.statementGrid}`}>
-          <h2 className={styles.statementTitle}>
-            AfriYouth works with visionary institutions to help young people turn evidence into
-            policy, enterprise and lasting systems change.
-          </h2>
-
-          <div className={styles.statementBody}>
-            <p>
+      {/* 2. ABOUT */}
+      <section className={styles.about}>
+        <div className={`container ${styles.aboutGrid}`}>
+          <div className={styles.aboutCopy}>
+            <span className={styles.eyebrow}>Know about us</span>
+            <h2 className={styles.h2}>We provide a place for young innovators to grow</h2>
+            <p className={styles.prose}>
+              We are an African research, human-centred design and policy organisation turning
+              community-driven ideas into practical, evidence-based solutions.
+            </p>
+            <p className={styles.prose}>
               Our mission is to empower Africa&rsquo;s youth to generate evidence, shape policy
               and build innovative solutions to the continent&rsquo;s most pressing
               socio-economic challenges.
             </p>
-            <p>
-              By 2050, we want an Africa where empowered young people use evidence, innovation
-              and enterprise to solve complex challenges and drive inclusive, sustainable
-              transformation.
+            <ArrowLink href="/about">Learn more</ArrowLink>
+          </div>
+          <div className={styles.aboutMedia}>
+            <Image
+              src="/images/about-team-collaboration.jpg"
+              alt="Young people collaborating around a table"
+              fill
+              sizes="(max-width: 900px) 100vw, 45vw"
+              className={styles.coverImage}
+            />
+            <span className={styles.playButton} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 6.5v11l9-5.5-9-5.5z" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. SERVICES */}
+      <section className={styles.tint}>
+        <div className={`container ${styles.servicesGrid}`}>
+          <div className={styles.servicesCopy}>
+            <span className={styles.eyebrow}>What we do</span>
+            <h2 className={styles.h2}>Some services we provide for our innovators</h2>
+            <p className={styles.prose}>
+              Five evidence-to-impact capabilities, turning community insight into policy,
+              enterprise and lasting systems change.
             </p>
-            <ArrowLink href="/about">About AfriYouth</ArrowLink>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. LABS — five divisions as one working continuum */}
-      <section className={styles.labs}>
-        <div className="container">
-          <header className={styles.sectionHead}>
-            <h2 className={styles.sectionTitle}>
-              Five labs.
-              <br />
-              One continuum.
-            </h2>
-            <p className={styles.sectionLead}>
-              Each lab carries a distinct capability. Together they form a single path from
-              community evidence to continental scale.
-            </p>
-          </header>
-
-          <LabStoriesRail />
-        </div>
-      </section>
-
-      {/* 4. CONTINUUM — the one dark, bold moment */}
-      <section className={styles.continuumBand}>
-        <div className="container">
-          <div className={styles.continuumTop}>
-            <div className={styles.continuumCopy}>
-              <h2 className={styles.continuumTitle}>
-                Ten stages from community evidence to continental scale.
-              </h2>
-              <p className={styles.continuumLead}>
-                Evidence, human-centred design, policy and finance are usually split across
-                different institutions. Our Evidence-to-Impact Accelerator holds them in one
-                pipeline so promising ideas do not stop at the pilot stage.
-              </p>
-              <ArrowLink href="/approach" inverse>
-                Read our approach
-              </ArrowLink>
-            </div>
-
-            <div className={styles.continuumMedia}>
-              <Image
-                src="/images/home-brief-evidence.jpg"
-                alt="Researchers reviewing notes and devices around a shared table"
-                fill
-                sizes="(max-width: 900px) 100vw, 40vw"
-                className={styles.continuumImage}
-              />
-            </div>
-          </div>
-
-          <div className={styles.continuumMark}>
-            <ContinuumMark inverse />
-          </div>
-        </div>
-      </section>
-
-      {/* 5. STATS — three facts, set as a ledger */}
-      <section className={styles.stats}>
-        <div className={`container ${styles.statsGrid}`}>
-          {HOMEPAGE_STATS.map((stat) => (
-            <div key={stat.value} className={styles.stat}>
-              <CountUpStat value={stat.value} className={styles.statValue} />
-              <span className={styles.statLabel}>{stat.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 6. RESEARCH — publication shelf */}
-      <section className={styles.research}>
-        <div className="container">
-          <div className={styles.sectionHeadRow}>
-            <div>
-              <h2 className={styles.sectionTitle}>Research &amp; learning</h2>
-              <p className={styles.sectionLead}>
-                Our research amplifies the voices of young people — particularly young women,
-                young people with disabilities, and refugees and displaced persons.
-              </p>
-            </div>
-            <ArrowLink href="/insights">View all research</ArrowLink>
-          </div>
-
-          <div className={styles.researchGrid}>
-            {PUBLICATION_CONCEPTS.map((publication) => (
-              <article key={publication.id} className={styles.pubCard}>
-                <Link href="/insights" className={styles.pubCover} aria-label={publication.title}>
-                  <PublicationCover publication={publication} />
-                </Link>
-                <div className={styles.pubMeta}>
-                  <span className={styles.pubCategory}>
-                    <LineIcon
-                      name={PUBLICATION_CATEGORY_ICONS[publication.category]}
-                      size={14}
-                    />
-                    {publication.category}
-                  </span>
-                  <h3 className={styles.pubTitle}>
-                    <Link href="/insights">{publication.title}</Link>
-                  </h3>
-                  <span className={styles.pubStatus}>{publication.status}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. PROGRAMMES — alternating editorial features */}
-      <section className={styles.voices}>
-        <div className="container">
-          <div className={styles.sectionHeadRow}>
-            <div>
-              <h2 className={styles.sectionTitle}>Empowering young innovators</h2>
-              <p className={styles.sectionLead}>
-                Experiential programmes rooted in co-creation — moving young people from
-                empirical research to policy proposals, ventures and meaningful employment.
-              </p>
-            </div>
-            <ArrowLink href="/programs">View all programmes</ArrowLink>
-          </div>
-
-          <div className={styles.voiceList}>
-            {VOICE_FEATURES.map((feature, index) => (
-              <article
-                key={feature.id}
-                className={`${styles.voiceRow} ${index % 2 === 1 ? styles.voiceReverse : ''}`}
-              >
-                <div className={styles.voiceCopy}>
-                  <span className={styles.voiceIndex}>{feature.index}</span>
-                  <h3 className={styles.voiceTitle}>{feature.title}</h3>
-                  <p className={styles.voiceBody}>{feature.body}</p>
-                  <ArrowLink href={feature.href}>{feature.linkLabel}</ArrowLink>
-                </div>
-
-                <figure className={styles.voiceFigure}>
-                  <div className={styles.voiceMedia}>
-                    <Image
-                      src={feature.image}
-                      alt={feature.alt}
-                      fill
-                      sizes="(max-width: 900px) 100vw, 48vw"
-                      className={styles.voiceImage}
-                    />
+            <ul className={styles.serviceList}>
+              {SERVICES.map((service) => (
+                <li key={service.title} className={styles.serviceItem}>
+                  <span className={styles.serviceDot} aria-hidden="true" />
+                  <div>
+                    <h3 className={styles.serviceTitle}>{service.title}</h3>
+                    <p className={styles.serviceText}>{service.text}</p>
                   </div>
-                  <figcaption className={styles.voiceCaption}>
-                    <span>{feature.index} / Programme note</span>
-                    <span>{feature.title}</span>
-                  </figcaption>
-                </figure>
+                </li>
+              ))}
+            </ul>
+            <ArrowLink href="/approach">Explore our approach</ArrowLink>
+          </div>
+          <div className={styles.servicesMedia}>
+            <Image
+              src="/images/home-agriculture-greenhouse.jpg"
+              alt="Young researcher inspecting seedlings in a greenhouse"
+              fill
+              sizes="(max-width: 900px) 100vw, 42vw"
+              className={styles.coverImage}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PROJECTS */}
+      <section className={styles.dark}>
+        <div className={`container ${styles.projectsGrid}`}>
+          <div className={styles.sectionHead}>
+            <span className={styles.eyebrow}>Projects we have done</span>
+            <h2 className={styles.h2}>We are creating a place where ideas can thrive</h2>
+          </div>
+          <div className={styles.projectCards}>
+            {PROJECT_CARDS.map((project) => (
+              <article key={project.step} className={styles.projectCard}>
+                <div className={styles.projectMedia}>
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 33vw"
+                    className={styles.coverImage}
+                  />
+                </div>
+                <div className={styles.projectBody}>
+                  <h3 className={styles.projectTitle}>{project.title}</h3>
+                  <p className={styles.projectText}>{project.description}</p>
+                  <ArrowLink href="/our-work" inverse>
+                    Learn more
+                  </ArrowLink>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 8. PARTNERSHIPS — a hairline ledger, not a card wall */}
-      <section className={styles.partnersSection}>
-        <div className="container">
-          <div className={styles.partnersTop}>
-            <h2 className={styles.partnersTitle}>
-              Collaborating with funders, institutional partners and young founders
-            </h2>
-            <div className={styles.partnersAside}>
-              <p className={styles.partnersLead}>
-                Lasting systems change happens when the young people closest to community
-                challenges work alongside the institutions equipped to scale what works.
-              </p>
-              <p className={styles.partnersNote}>
-                Our <strong>Impact &amp; Learning</strong> and{' '}
-                <strong>Resource Mobilization</strong> teams also support partners with Theories
-                of Change, M&amp;E systems and investment readiness.
-              </p>
-              <ArrowLink href="/partnerships">Explore partnership models</ArrowLink>
-            </div>
+      {/* 5. DONATIONS */}
+      <section className={styles.dark}>
+        <div className={`container ${styles.donationsGrid}`}>
+          <div className={styles.donationsCopy}>
+            <span className={styles.eyebrow}>Your donations</span>
+            <h2 className={styles.h2}>How we spend your donations and where it goes</h2>
+            <p className={styles.prose}>
+              Your contribution powers our 10-stage Evidence-to-Impact continuum, from
+              community research through continental-scale transformation.
+            </p>
+            <ul className={styles.donationLegend}>
+              {DONATION_SLICES.map((slice) => (
+                <li key={slice.label} className={styles.legendItem}>
+                  <span
+                    className={styles.legendBox}
+                    style={{ background: slice.color }}
+                    aria-hidden="true"
+                  />
+                  {slice.label}
+                  <strong className={styles.legendValue}>{slice.value}%</strong>
+                </li>
+              ))}
+            </ul>
           </div>
+          <div className={styles.donationsChart}>
+            <div
+              className={styles.donut}
+              style={{ background: DONUT_GRADIENT }}
+              aria-hidden="true"
+            />
+            <p className={styles.donutCaption}>
+              <strong>100%</strong>
+              <span>directed to programmes</span>
+            </p>
+          </div>
+        </div>
+      </section>
 
-          <div className={styles.partnersGrid}>
-            {PARTNER_PILLARS.map((pillar) => (
-              <article key={pillar.group} className={styles.partnerCol}>
-                <span className={styles.partnerIcon} aria-hidden="true">
-                  <PartnerPillarIcon name={pillar.icon} />
-                </span>
-                <h3 className={styles.partnerGroup}>{pillar.group}</h3>
-                <p className={styles.partnerRole}>{pillar.role}</p>
-                <ArrowLink href={pillar.href} className={styles.partnerLink}>
-                  {pillar.linkLabel}
-                </ArrowLink>
+      {/* 6. CTA */}
+      <section className={styles.cta}>
+        <Image
+          src="/images/partnerships-meeting.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className={styles.ctaImage}
+        />
+        <div className={styles.ctaScrim} aria-hidden="true" />
+        <div className={`container ${styles.ctaContent}`}>
+          <h2 className={styles.ctaTitle}>
+            You can contribute to provide a place for young innovators
+          </h2>
+          <div className={styles.ctaActions}>
+            <ArrowLink href="/partnerships" inverse className={styles.ctaPrimary}>
+              Partner with us
+            </ArrowLink>
+            <ArrowLink href="/donate" inverse className={styles.ctaGhost}>
+              Donate
+            </ArrowLink>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. EVENTS */}
+      <section className={styles.events}>
+        <div className={`container ${styles.eventsInner}`}>
+          <div className={styles.eventsHead}>
+            <h2 className={styles.eventsTitle}>Our Events</h2>
+            <span className={styles.eventsRule} aria-hidden="true" />
+          </div>
+          <div className={styles.eventCards}>
+            {EVENTS.map((event) => (
+              <article key={event.title} className={styles.eventCard}>
+                <div className={styles.eventDate}>
+                  <span className={styles.eventDay}>{event.day}</span>
+                  <span className={styles.eventMonth}>{event.month}</span>
+                </div>
+                <div className={styles.eventCopy}>
+                  <span className={styles.eventKicker}>Next events</span>
+                  <h3 className={styles.eventLabel}>{event.title}</h3>
+                  <span className={styles.eventArrow} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 9. PARTNER ORGANIZATIONS — institutional wordmark ledger */}
-      <PartnerOrganizations
-        compact
-        background="page"
-        title="Organizations we partner with"
-        lead="Universities, NGOs, foundations and enterprises that commission research, co-host challenges and host our cohorts across the continent."
-        limit={8}
-      />
-
-      {/* 10. TESTIMONIALS — participant voices */}
-      <Testimonials
-        background="subtle"
-        audience="participant"
-        limit={3}
-        title="What participants say"
-        lead="Graduates and founders on what changes when evidence, design and financing sit in one pipeline."
-      />
-
-      {/* 11. FOLLOW — the work continues between publications */}
+      {/* 8. FOLLOW */}
       <section className={styles.follow}>
         <div className={`container ${styles.followInner}`}>
           <div className={styles.followCopy}>
-            <span className="section-rule" aria-hidden="true" />
+            <span className={styles.eyebrow}>Stay in the loop</span>
             <h2 className={styles.followTitle}>Follow the work as it happens.</h2>
             <p className={styles.followLead}>
-              Field evidence, cohort milestones and policy dialogues from across the labs —
+              Field research, cohort milestones and policy dialogues from across the labs —
               shared where our community already is.
             </p>
           </div>

@@ -1,0 +1,15 @@
+{
+  "node": {
+    "80295f870c9f6baff8c8317704552916434eba1c53": {
+      "workers": {
+        "app/approach/page": {
+          "moduleId": 15698,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/components/Footer.tsx"
+    }
+  },
+  "edge": {}
+}

@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import PageHeader from '@/components/PageHeader';
-import LineIcon, { type LineIconName } from '@/components/LineIcon';
 import ContactInquiryForm from '@/components/forms/ContactInquiryForm';
 import SocialLinks from '@/components/SocialLinks';
 import styles from './page.module.css';
@@ -11,82 +9,73 @@ export const metadata: Metadata = {
     'Contact AfriYouth Innovation Labs in Kigali, Rwanda for research commissions, university employability partnerships, or institutional collaborations.',
 };
 
-const DETAILS: Array<{ label: string; value: string; icon: LineIconName }> = [
+const OFFICES = [
   {
-    label: 'Office location',
-    value: 'Kigali Innovation City, Gasabo District, KG 7 Ave — Kigali, Rwanda',
-    icon: 'pin',
-  },
-  {
-    label: 'Official email',
-    value: 'info@afriyouthlabs.org · partnerships@afriyouthlabs.org',
-    icon: 'mail',
+    label: 'Head office',
+    lines: ['Kigali Innovation City, Gasabo District', 'KG 7 Ave, Kigali, Rwanda'],
   },
   {
     label: 'Research & programs desk',
-    value: 'research@afriyouthlabs.org · programs@afriyouthlabs.org',
-    icon: 'mail',
+    lines: ['research@afriyouthlabs.org', 'programs@afriyouthlabs.org'],
   },
   {
-    label: 'Telephone & office hours',
-    value: '+250 788 123 456 · Monday – Friday, 08:30 – 17:30 CAT (Kigali)',
-    icon: 'phone',
-  },
-  {
-    label: 'Next steps',
-    value:
-      'Partnership, research, and cohort inquiries are reviewed by our Kigali team within two business days to align on scope, community context, and evidence objectives.',
-    icon: 'flag',
+    label: 'Office hours',
+    lines: ['Monday – Friday, 08:30 – 17:30 CAT', 'Inquiries answered within two business days'],
   },
 ];
 
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
-        variant="split"
-        title="Start a Conversation With AfriYouth Innovation Labs"
-        image="/images/contact-conversation.jpg"
-        imageAlt="Two colleagues talking together at a reception desk"
-        lead="Reach out to our Kigali headquarters regarding research and policy advisory, cohort partnerships, university employability programmes, or institutional collaborations."
-      />
-
-      <section className={styles.section}>
-        <div className={`container ${styles.split}`}>
-          <div className={styles.rail}>
-            <span className="section-rule" aria-hidden="true" />
-            <h2 className={styles.h2}>Kigali Headquarters &amp; Direct Channels</h2>
-            <p className={styles.prose}>
-              Reach our coordination and research desk in Kigali, Rwanda directly via the
-              channels below, or submit a structured inquiry through the thematic routing form.
+      {/* 1. CREAM INTRO BAND */}
+      <section className={styles.intro}>
+        <div className={`container ${styles.introGrid}`}>
+          <div>
+            <span className={styles.eyebrow}>Contact us</span>
+            <h1 className={styles.title}>We&rsquo;d love to hear from you</h1>
+            <p className={styles.lead}>
+              Have a question in mind, or a partnership to explore? Reach us through the form
+              below or any of the details alongside — research commissions, cohort partnerships
+              and institutional collaborations all start here.
             </p>
+          </div>
 
-            <dl className={styles.details}>
-              {DETAILS.map((d) => (
-                <div key={d.label} className={styles.detail}>
-                  <dt className={styles.detailLabel}>
-                    <span className={styles.detailIcon} aria-hidden="true">
-                      <LineIcon name={d.icon} size={16} />
-                    </span>
-                    {d.label}
-                  </dt>
-                  <dd className={styles.detailValue}>{d.value}</dd>
+          <div className={styles.details}>
+            <h2 className={styles.detailsTitle}>Let&rsquo;s talk!</h2>
+
+            <div className={styles.contactRow}>
+              <a href="tel:+250788123456" className={styles.contactLink}>
+                +250 788 123 456
+              </a>
+              <a href="mailto:info@afriyouthlabs.org" className={styles.contactLink}>
+                info@afriyouthlabs.org
+              </a>
+            </div>
+
+            <dl className={styles.officeList}>
+              {OFFICES.map((office) => (
+                <div key={office.label} className={styles.office}>
+                  <dt className={styles.officeLabel}>{office.label}</dt>
+                  <dd className={styles.officeValue}>
+                    {office.lines.map((line) => (
+                      <span key={line} className={styles.officeLine}>
+                        {line}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               ))}
             </dl>
 
-            <div className={styles.follow}>
-              <h3 className={styles.followTitle}>Follow AfriYouth</h3>
-              <p className={styles.followLead}>
-                Programme updates, field evidence and policy dialogue across our channels.
-              </p>
-              <SocialLinks dense />
-            </div>
+            <SocialLinks variant="icons" />
           </div>
+        </div>
+      </section>
 
-          <div className={styles.formPanel}>
-            <ContactInquiryForm />
-          </div>
+      {/* 2. FORM */}
+      <section className={styles.formSection}>
+        <div className={`container ${styles.formInner}`}>
+          <ContactInquiryForm />
         </div>
       </section>
     </>

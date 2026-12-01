@@ -1,157 +1,205 @@
-/* Approach — capability ledger + dark pipeline */
+/* Approach page — refreshed layout system */
 
 .section {
   padding: var(--section-pad) 0;
   background: var(--surface-page);
 }
 
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(36px, 6vw, 96px);
-  align-items: start;
-}
-
-.intro {
-  position: sticky;
-  top: 112px;
-}
-
-.h2 {
-  font-size: clamp(2.2rem, 4vw, 3.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.024em;
-  margin-bottom: 18px;
-}
-
-.prose {
-  font-size: 0.98rem;
-  line-height: 1.68;
-  color: var(--ink-secondary);
-  max-width: 42ch;
-}
-
-.continuum {
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-hairline);
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--color-accent-text);
-}
-
-.capabilities {
-  list-style: none;
-  border-top: 1px solid var(--border-hairline-strong);
-}
-
-.capability {
-  display: grid;
-  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-  gap: 24px;
-  align-items: baseline;
-  padding: 26px 0;
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.capabilityName {
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  font-weight: 600;
-  letter-spacing: -0.018em;
-  line-height: 1.05;
-}
-
-.capabilityDetail {
-  font-size: 0.94rem;
-  line-height: 1.66;
-  color: var(--ink-secondary);
+.mist {
+  padding: var(--section-pad) 0;
+  background: var(--surface-subtle);
 }
 
 .dark {
   padding: var(--section-pad) 0;
   background: var(--surface-ink);
-  color: var(--color-white);
+  color: var(--ink-inverse);
 }
 
-.darkHeader {
-  max-width: 720px;
-  margin-bottom: clamp(30px, 4vw, 48px);
+.dark :global(.section-rule) {
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 1;
 }
 
-.darkTitle {
-  font-size: clamp(2.2rem, 4vw, 3.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.024em;
-  color: var(--color-white);
+.h2 {
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  letter-spacing: -0.022em;
+  line-height: 1;
+  margin-bottom: 18px;
 }
 
-.darkLead {
-  margin-top: 16px;
-  max-width: 54ch;
+.prose {
   font-size: 0.98rem;
-  line-height: 1.68;
-  color: var(--ink-inverse-muted);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 60ch;
+  margin-bottom: 18px;
+}
+
+.sectionHeader {
+  max-width: 720px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.sectionFooter {
+  margin-top: 36px;
+}
+
+/* Two-column splits */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.splitTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.capabilityGrid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.capabilityItem {
+  border-top: 1px solid var(--border-hairline-strong);
+  padding-top: 14px;
+}
+
+.capabilityName {
+  font-size: 0.98rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
+}
+
+.capabilityDetail {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
 }
 
 .bridgeSection {
   padding: var(--section-pad) 0;
-  background: var(--surface-subtle);
-  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-tint);
 }
 
 .bridgeGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(32px, 5.5vw, 84px);
-  align-items: end;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
 }
 
 .bridgeTitle {
-  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-  line-height: 1;
-  letter-spacing: -0.022em;
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
   margin-bottom: 16px;
 }
 
 .bridgeBody {
-  font-size: 0.98rem;
-  line-height: 1.68;
+  font-size: 1rem;
+  line-height: 1.7;
   color: var(--ink-secondary);
-  max-width: 54ch;
+  margin-bottom: 24px;
 }
 
+/* Evidence to Impact Rail */
+.evidence-to-impact-rail {
+  background: var(--color-green-900);
+  color: var(--color-white);
+  padding: clamp(32px, 5vw, 48px);
+}
+
+.evidence-to-impact-rail h2 {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  margin-bottom: 16px;
+}
+
+.evidence-to-impact-rail p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-inverse-muted);
+}
+
+/* Section dark styles */
+.section.dark {
+  background: var(--color-green-900);
+  color: var(--color-white);
+}
+
+.section.dark .h2 {
+  color: var(--color-white);
+}
+
+.section.dark .prose {
+  color: var(--ink-inverse-muted);
+}
+
+/* Dark title and lead */
+.darkTitle {
+  font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  color: var(--color-white);
+  margin-bottom: 16px;
+}
+
+.darkLead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-inverse-muted);
+  max-width: 52ch;
+}
+
+/* Capability styles */
+.capability {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: 0;
+}
+
+.capabilityName {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.capabilityDetail {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* Bridge links */
 .bridgeLinks {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  padding-left: clamp(0px, 3vw, 40px);
-  border-left: 1px solid var(--border-hairline-strong);
+  gap: 16px;
+  margin-top: 32px;
 }
 
-@media (max-width: 960px) {
-  .split,
+.bridgeLinks .arrow-link {
+  color: var(--color-white);
+}
+
+.bridgeLinks .arrow-link.inverse {
+  color: var(--color-accent);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
   .bridgeGrid {
     grid-template-columns: 1fr;
   }
-
-  .intro {
-    position: static;
-  }
-
-  .bridgeLinks {
-    padding-left: 0;
-    border-left: none;
-    padding-top: 12px;
-  }
 }
 
-@media (max-width: 640px) {
-  .capability {
+@media (max-width: 620px) {
+  .capabilityGrid {
     grid-template-columns: 1fr;
-    gap: 8px;
   }
 }

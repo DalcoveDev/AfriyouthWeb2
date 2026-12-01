@@ -15,19 +15,21 @@ export default function OurWorkPage() {
   return (
     <>
       <PageHeader
+        eyebrow="Our work"
         title="Five Specialized Labs Uniting Research, Policy, Design & Venture Building"
         image="/images/our-work-science-lab.jpg"
         imageAlt="Researchers working with microscopes in a modern laboratory"
         lead="Each lab operates as a focused discipline while feeding into AfriYouth’s unified Evidence-to-Impact ecosystem."
       />
 
-      {/* Understated editorial chapter index */}
+      {/* Chapter index */}
       <nav className={styles.chapterNav} aria-label="Labs directory navigation">
         <div className={`container ${styles.chapterNavInner}`}>
           <ul className={styles.chapterNavList}>
-            {WORK_CHAPTERS.map((chapter) => (
+            {WORK_CHAPTERS.map((chapter, idx) => (
               <li key={chapter.id}>
                 <a href={`#${chapter.id}`} className={styles.chapterNavLink}>
+                  <span className={styles.navNo}>{String(idx + 1).padStart(2, '0')}</span>
                   {chapter.title}
                 </a>
               </li>
@@ -42,18 +44,22 @@ export default function OurWorkPage() {
           <section
             key={chapter.id}
             id={chapter.id}
-            className={`${styles.chapter} ${isReversed ? styles.chapterMist : ''}`}
+            className={`${styles.chapter} ${isReversed ? styles.chapterTint : ''}`}
           >
             <div className={`container ${styles.grid}`}>
               <div className={`${styles.text} ${isReversed ? styles.textSecond : ''}`}>
-                <span className="section-rule" aria-hidden="true" />
-                <div className={styles.tagRow}>
+                <div className={styles.meta}>
+                  <span className={styles.labNo}>
+                    Lab {String(idx + 1).padStart(2, '0')}
+                  </span>
                   <span className="status-tag">{chapter.status}</span>
                 </div>
+
                 <h2 className={styles.h2}>{chapter.title}</h2>
                 <p className={styles.prose}>{chapter.description}</p>
 
                 <div className={styles.flagship}>
+                  <span className={styles.flagshipLabel}>Flagship</span>
                   <p className={styles.flagshipTitle}>{chapter.product}</p>
                 </div>
 
@@ -80,11 +86,13 @@ export default function OurWorkPage() {
         );
       })}
 
-      {/* Cross-Cutting Supportive Services */}
+      {/* Cross-cutting supportive services */}
       <section className={styles.dark}>
         <div className="container">
           <header className={styles.darkHeader}>
-            <span className="section-rule" aria-hidden="true" />
+            <span className={`${styles.eyebrow} ${styles.eyebrowInverse}`}>
+              Support services
+            </span>
             <h2 className={styles.darkTitle}>
               Helping Partners Prove Impact &amp; Mobilize Resources
             </h2>
@@ -112,9 +120,11 @@ export default function OurWorkPage() {
             </div>
           </div>
 
-          <ArrowLink href="/partnerships" inverse>
-            Commission research or advisory
-          </ArrowLink>
+          <div className={styles.darkFooter}>
+            <ArrowLink href="/partnerships" inverse>
+              Commission research or advisory
+            </ArrowLink>
+          </div>
         </div>
       </section>
     </>

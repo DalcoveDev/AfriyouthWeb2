@@ -1,0 +1,14 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/about/page": "app/about/page.js",
+  "/approach/page": "app/approach/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/faq/page": "app/faq/page.js",
+  "/icon.svg/route": "app/icon.svg/route.js",
+  "/insights/page": "app/insights/page.js",
+  "/our-work/page": "app/our-work/page.js",
+  "/page": "app/page.js",
+  "/partnerships/page": "app/partnerships/page.js",
+  "/programs/page": "app/programs/page.js"
+}

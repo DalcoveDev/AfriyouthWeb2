@@ -6,6 +6,7 @@ interface ArrowLinkProps {
   children: React.ReactNode;
   inverse?: boolean;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 export default function ArrowLink({
